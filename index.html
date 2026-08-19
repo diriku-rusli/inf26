@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuisioner Pembelajaran Informatika</title>
+    <style>
+        :root {
+            --primary-color: #2f80ed;
+            --background-color: #f6f8fa;
+            --card-color: #ffffff;
+            --text-color: #333333;
+            --border-color: #e1e4e8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1f2937, #111827);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .card {
+            background: var(--card-color);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #111827;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Gaya Pilihan Skala Likert (Radio Buttons) */
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding: 10px 0;
+        }
+
+        .likert-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            text-align: center;
+        }
+
+        .likert-option input {
+            margin-bottom: 5px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .likert-option label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+            font-weight: 500;
+            margin-top: 5px;
+            padding: 0 5px;
+        }
+
+        button[type="submit"] {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #1a66ca;
+        }
+
+        @media (max-width: 480px) {
+            .likert-scale {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .likert-option {
+                flex-direction: row;
+                gap: 10px;
+            }
+            .scale-labels {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Kuisioner Evaluasi Pembelajaran</h1>
+        <p>Evaluasi metode pembelajaran informatika berbasis platform GitHub Pages.</p>
+    </div>
+
+    <!-- GANTI 'email_anda@domain.com' dengan endpoint Formspree Anda nantinya -->
+    <form action="https://formspree.io" method="POST">
+        
+        <!-- Bagian 1: Identitas -->
+        <div class="card">
+            <h3>Bagian 1: Identitas Responden</h3>
+            <div class="form-group">
+                <label for="nama">Nama Lengkap (Opsional)</label>
+                <input type="text" id="nama" name="Nama Responden" placeholder="Masukkan nama Anda">
+            </div>
+            <div class="form-group">
+                <label for="kelas">Kelas / Angkatan *</label>
+                <select id="kelas" name="Kelas" required>
+                    <option value="">-- Pilih Kelas --</option>
+                    <option value="Kelas A">Kelas A</option>
+                    <option value="Kelas B">Kelas B</option>
+                    <option value="Kelas C">Kelas C</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Bagian 2: Pertanyaan Skala 1-5 -->
+        <div class="card">
+            <h3>Bagian 2: Penilaian Proses Pembelajaran</h3>
+            
+            <!-- Pertanyaan 1 -->
+            <div class="form-group">
+                <label>1. Saya merasa lebih mudah memahami materi informatika saat menggunakan media praktik langsung.</label>
+                <div class="likert-scale">
+                    <div class="likert-option"><input type="radio" name="P1_Praktik_Langsung" value="1" required><label>1</label></div>
+                    <div class="likert-option"><input type="radio" name="P1_Praktik_Langsung" value="2"><label>2</label></div>
+                    <div class="likert-option"><input type="radio" name="P1_Praktik_Langsung" value="3"><label>3</label></div>
+                    <div class="likert-option"><input type="radio" name="P1_Praktik_Langsung" value="4"><label>4</label></div>
+                    <div class="likert-option"><input type="radio" name="P1_Praktik_Langsung" value="5"><label>5</label></div>
+                </div>
+                <div class="scale-labels">
+                    <span>Sangat Tidak Setuju</span>
+                    <span>Sangat Setuju</span>
+                </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+            <!-- Pertanyaan 2 -->
+            <div class="form-group">
+                <label>2. Penggunaan platform GitHub membantu saya mengerti manajemen kode dan kolaborasi tim.</label>
+                <div class="likert-scale">
+                    <div class="likert-option"><input type="radio" name="P2_Manajemen_GitHub" value="1" required><label>1</label></div>
+                    <div class="likert-option"><input type="radio" name="P2_Manajemen_GitHub" value="2"><label>2</label></div>
+                    <div class="likert-option"><input type="radio" name="P2_Manajemen_GitHub" value="3"><label>3</label></div>
+                    <div class="likert-option"><input type="radio" name="P2_Manajemen_GitHub" value="4"><label>4</label></div>
+                    <div class="likert-option"><input type="radio" name="P2_Manajemen_GitHub" value="5"><label>5</label></div>
+                </div>
+                <div class="scale-labels">
+                    <span>Sangat Tidak Setuju</span>
+                    <span>Sangat Setuju</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bagian 3: Pertanyaan Terbuka -->
+        <div class="card">
+            <h3>Bagian 3: Masukan & Saran</h3>
+            <div class="form-group">
+                <label for="kendala">Apa kendala utama Anda saat belajar menggunakan perangkat atau media online?</label>
+                <textarea id="kendala" name="Kendala_Belajar" placeholder="Tuliskan kendala Anda di sini..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="saran">Saran untuk perbaikan pembelajaran informatika ke depan.</label>
+                <textarea id="saran" name="Saran_Perbaikan" placeholder="Tuliskan saran Anda di sini..."></textarea>
+            </div>
+        </div>
+
+        <button type="submit">Kirim Tanggapan</button>
+    </form>
+</div>
+
+</body>
+</html>
